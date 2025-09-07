@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dari Haikal Untuk Lulu Apdila</title>
+    <style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-image: url('gggg.jpg'); /* file gambar JPG di folder yang sama */
+        background-size: cover; 
+        background-repeat: no-repeat; 
+        background-position: center;
+        background-attachment: fixed;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        color: #ffffff;
+        text-shadow: 0px 0px 10px rgba(192, 26, 26, 0.7);
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        width: 80%;
+        max-width: 600px;
+        z-index: 2;
+    }
+
+    .message {
+        font-size: 1.4rem;
+        margin: 20px 0;
+        opacity: 0;
+        transition: opacity 1s ease;
+    }
+
+    /* Love Rain */
+    .heart {
+        position: fixed;
+        top: -10%;
+        font-size: 24px;
+        color: #ecb00d;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+        }
+    }
+    </style>
+</head>
+<body>
+
+<audio id="music" autoplay loop>
+    <source src="nadif.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <div id="msg1" class="message">Hai Lulu Apdila...</div>
+    <div id="msg2" class="message">Aku tahu aku udah bikin kamu sakit hati...</div>
+    <div id="msg3" class="message">Aku cuma mau bilang satu hal...</div>
+    <div id="msg4" class="message" style="font-size:1.7rem; font-weight:bold;">Maaf ya...</div>
+    <div id="msg5" class="message">Jangan marah yah,masa kita asing lagi.</div>
+    <div id="msg6" class="message">lupakan masalalu,jalalin yang ada sekarang</div>
+    <div id="msg7" class="message" style="margin-top: 40px; font-size:1.6rem;">Aku sayang kamu, sepenuh hati 💗</div>
+    <div id="msg8" class="message">Dari Haikal untuk Lulu Apdila</div>
+</div>
+
+<script>
+    // Auto play audio saat halaman dibuka
+    window.addEventListener('load', function() {
+        const music = document.getElementById('music');
+        music.volume = 1.0;
+        music.play().catch(() => {
+            // Jika ditolak, mainkan dengan keadaan muted
+            music.muted = true;
+            music.play();
+        });
+    });
+
+    // Jika user klik layar, aktifkan suara
+    window.addEventListener('click', function () {
+        const music = document.getElementById('music');
+        music.muted = false;
+        music.volume = 1.0;
+        music.play();
+    });
+
+    // Show messages with delay
+    const delays = [500, 2500, 4500, 6500, 8500, 10500, 12500, 14500];
+    delays.forEach((delay, index) => {
+        setTimeout(() => {
+            document.getElementById('msg' + (index + 1)).style.opacity = '1';
+        }, delay);
+    });
+
+    // Create falling hearts
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerText = '❤';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
